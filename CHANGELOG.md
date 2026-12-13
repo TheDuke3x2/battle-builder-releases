@@ -4,6 +4,17 @@ All notable changes to Battle Builder are documented here.
 
 ---
 
+## [2.6.1]
+
+### Changed
+
+- RSE joins the Auto Build regression harness (`tools/regress.ps1`), alongside BDSP/FRLG/GSC/LGPE/PLA/PLZA/RBY.
+- The apply regression harness (`tools/apply-regress.ps1`) covers every supported game: RBY, RSE, BDSP, LGPE, PLA and PLZA join FRLG and GSC. RSE runs FRLG's two profiles (Gen 3 re-rolls, Egg Conversion and Hidden Power on, then off); the others run what Check All Competitive turns on. Snapshots now include Let's Go's AVs, Legends: Arceus's GVs, Hyper Training and stat natures.
+
+### Fixed
+
+- **One-ability Gen 3 Pokémon could become illegal when given a new nature** — when a nature change found a new PID on the Pokémon itself (e.g. an egg-hatched Vibrava), a one-ability species kept its old stored ability bit instead of the one that goes with the new PID, so PKHeX reported "Ability does not match PID" and its EVs and Max IVs were then skipped. Found by the new apply regression check.
+
 ## [2.6.0]
 
 ### Added
