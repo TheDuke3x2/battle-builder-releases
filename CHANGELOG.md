@@ -4,6 +4,19 @@ All notable changes to Battle Builder are documented here.
 
 ---
 
+## [2.7.0]
+
+### Added
+
+- **DPPt (Diamond / Pearl / Platinum) support** — Battle Builder now opens Diamond, Pearl and Platinum saves:
+  - **Builds** — a new `dppt/dppt_builds.json`, refreshed from Smogon's Gen 4 OU sets plus Auto Build (Pikalytics has no Gen 4 format). Auto Build reads Diamond/Pearl's and Platinum's level-up, TM/HM and egg-move learnsets and the Gen 4 move tutors; Rotom's Platinum forms get their appliance move (Overheat, Hydro Pump, …). Attacks are ranked with Gen 4's move power and their drawbacks, as in Gen 3: Thunderbolt over Thunder, Ice Beam over Blizzard, Surf over Hydro Pump, Fire Blast over Overheat, Energy Ball over Leaf Storm, Psychic over Future Sight, and less Fly, Dig and Solar Beam without sun. A special set gets a typed Hidden Power (always special in Gen 4) in place of a weak non-STAB attack such as Swift (Zapdos: Thunderbolt, Heat Wave, Signal Beam, Hidden Power Ice), and a set with only one strong attack type also takes one in place of Rest/Substitute/Protect (Charmander: Fire Blast + Hidden Power Grass). A wall's attack no longer repeats its egg move's fallback (Jigglypuff's Wish|*Double-Edge beside Double-Edge). A second weak filler attack becomes a new-type special attack or a support move (Articuno: Roost). Signature moves that faint the user or do nothing useful (Lunar Dance, Conversion) are left out. Per-species fixes for sets the general rules don't yet produce: Smeargle (Spore, Stealth Rock, Spikes, Whirlwind), Cresselia (Calm Mind, Moonlight), special Entei, Froslass and Mesprit, Weezing and Uxie as walls, and Dragon Dance / Swords Dance on Gyarados, Dragonite, Salamence, Tyranitar, Rayquaza and Garchomp.
+  - **Nature, Ability, Max IVs, Hidden Power, Egg Conversion** — the same PID-based handling as Gen 3: bred Pokémon get a new PID; wild and static Pokémon are re-rolled at their encounter for the best IVs with the build's nature and ability; breedable wild Pokémon can be egg-hatched for egg moves and 31 IVs (hatched as the first stage, then evolved). Gender and the stored ability follow the new PID.
+  - **Pal Park** — a Gen 3 Pokémon in a DPPt save is re-rolled or egg-hatched in its own Gen 3 game, then moved over again with its trainer and Pal Park met data. Colosseum/XD Shadow Pokémon brought over are re-rolled at their Shadow encounter the same way.
+  - **Matching Poké Ball** — adds the Dusk, Heal and Quick Balls. A ball is set where the Pokémon's own encounter allows it (Gen 4 has no Origin Game Conversion; eggs hatch in a Poké Ball). The recommendations now cover every species in the *Legal Matching Pokéballs 2.1* sheet.
+  - **Pokémon column** — Diamond/Pearl and Platinum sprites, including Gen 4 forms (Rotom, Giratina, Shaymin, Arceus, Unown, …).
+- **EVs for Pokémon met at level 100 (Gen 3/4)** — such a Pokémon (the Arceus and Regigigas events, a Pal Park transfer at level 100) can only get EVs from vitamins, so its build's spread is cut to what vitamins give — each stat a multiple of 10, at most 100 (e.g. 0/100/0/0/0/100) — instead of the EVs being skipped.
+- DPPt joins both regression harnesses (Auto Build and apply: a Platinum save, one with Pal Park and Shadow Pokémon, a full-dex Bank save and an event Bank save).
+
 ## [2.6.1]
 
 ### Changed
