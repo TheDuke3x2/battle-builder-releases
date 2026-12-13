@@ -7,7 +7,7 @@ build dictionary sourced from Game8, Deltias Gaming, YouTube, Reddit, Pikalytics
 RankedBoost, and/or Auto Build.
 
 Currently supports **RBY** (Pokémon Red / Blue / Yellow), **GSC** (Gold / Silver / Crystal),
-**FRLG** (FireRed / LeafGreen), **BDSP** (Brilliant Diamond / Shining Pearl), **LGPE** (Let's Go
+**FRLG** (FireRed / LeafGreen), **RSE** (Ruby / Sapphire / Emerald), **BDSP** (Brilliant Diamond / Shining Pearl), **LGPE** (Let's Go
 Pikachu / Eevee), **PLA** (Pokémon Legends: Arceus), and **PLZA** (Pokémon Legends: Z-A). The architecture is designed to support additional games
 via per-game JSON build files.
 
@@ -130,7 +130,7 @@ left to the user). Toggles to **Uncheck All Competitive** to clear.
 **Mutual exclusions:** Enabling Hyper Train disables Max IVs (and vice versa), since
 both aim to maximise stats but via different mechanics.
 
-### Poké Ball (FRLG)
+### Poké Ball (FRLG, RSE)
 
 The **Poké Ball** group sits under Box Range.
 
@@ -168,6 +168,10 @@ Every change is gated by **PKHeX's own `LegalityAnalysis`** — no custom legali
 is added. If a change would make the Pokémon illegal, it is reverted and a warning is
 logged. **Allow Illegal** bypasses all checks.
 
+**No clones:** with Allow Illegal off, a Gen 3 re-roll never produces a Pokémon identical (same species, PID, trainer and IVs) to another one in the save,
+and a Pokémon that already is one is re-rolled to a different result — the
+first of the pair keeps its identity. The command-line `-Avoid` option adds the trainer's other saves to the check.
+
 **Already-illegal Pokémon:** a Pokémon that was illegal *before* Battle Builder touched it
 (for example a Mew whose origin matches no legal encounter) would otherwise reject every
 change. The applier records the Pokémon's invalid checks up front and accepts a change as
@@ -188,6 +192,10 @@ Each Pokémon produces a single log line after apply:
 
 Species not in the mapping are silently counted in the `No mapping: N` summary line
 and do not produce individual log entries.
+
+Each Apply's log is also saved to `plugins/builds/logs/<game>-<yyyyMMdd-HHmmss>.txt`, headed with
+the version, time and save file name; the last line of the log names the file. The newest 50
+logs are kept.
 
 ---
 
@@ -247,12 +255,13 @@ Type in the **search box** above the grid to filter rows by species name in real
 When **Competitive Moves** is on, the moves sub-row follows its parent species row in
 the filter results.
 
-### Pokémon Column (RBY, GSC, FRLG)
+### Pokémon Column (RBY, GSC, FRLG, RSE)
 
 The **Pokémon** column after Dex # shows each species' normal and shiny sprite for the
 save's own game, from a local sprite folder (`generation-N/pokemon/main-sprites/<game>/`).
 Click the column header to switch every row to the game's next view (Gen 1: grayscale
-front and back first, then color); the header names the current view. Set the folder with
+front and back first, then color); the header names the current view. Emerald uses its own
+front sprites with Ruby/Sapphire's back sprites. Set the folder with
 `"SpriteFolder"` in `plugins/builds/settings.json`; without sprites the column stays blank.
 
 ### Battle Form Toggle (BF column)
@@ -437,14 +446,15 @@ BattleBuilder/
     │   └── gsc_builds.json     ← populate via 🔄 Refresh
     ├── frlg/
     │   └── frlg_builds.json    ← populate via 🔄 Refresh
+    ├── rse/
+    │   └── rse_builds.json     ← populate via 🔄 Refresh
     ├── swsh/  ← shell
     ├── hgss/  ← shell
     ├── oras/  ← shell
     ├── usum/  ← shell
     ├── dppt/  ← shell
     ├── xy/    ← shell
-    ├── sm/    ← shell
-    └── rse/   ← shell
+    └── sm/    ← shell
 ```
 
 > The `builds/` folder is the plugin's runtime data directory, stored alongside the
