@@ -4,6 +4,33 @@ All notable changes to Battle Builder are documented here.
 
 ---
 
+## [2.6.0]
+
+### Added
+
+- **RSE (Ruby / Sapphire / Emerald) support** — Battle Builder now opens Ruby, Sapphire and Emerald saves, with everything FireRed/LeafGreen has except HOME-transferable (a Switch-only concern):
+  - **Builds** — a new `rse/rse_builds.json`, refreshed from the same Gen 3 OU sources as FRLG (Pikalytics "rse", Smogon "gen3ou") plus Auto Build. Auto Build reads Ruby/Sapphire's and Emerald's level-up, TM/HM and egg-move learnsets (unioned, as they trade freely) and every Gen 3 tutor move.
+  - **Nature, Ability, Max IVs, Hidden Power, Egg Conversion** — the same PID-based handling as FRLG: wild and static Pokémon (Kyogre, Groudon, the Regis, …) and Colosseum/XD Shadow Pokémon are re-rolled at their encounter for the best IVs with the build's nature and ability; wild Pokémon can be egg-hatched for egg moves and 31 IVs.
+  - **Matching Poké Ball** and **Origin Game Conversion** — every Gen 3 ball, checked against the save's own game's encounters (or every GBA game with conversion).
+  - **Pokémon column** — Ruby/Sapphire sprites; Emerald's own front sprites with Ruby/Sapphire's backs.
+- **Deoxys sprite (Gen 3)** — the Pokémon column shows Deoxys in the save's own game's form: Normal in Ruby/Sapphire, Speed in Emerald, Attack in FireRed, Defense in LeafGreen (a cartridge save doesn't record which of FireRed/LeafGreen it is, so the game the trainer's own Pokémon were caught in decides, then the file name).
+
+- **Apply logs are saved** — each Apply's log is also written to `plugins/builds/logs/<game>-<time>.txt` (the newest 50 are kept), and the log's last line names the file.
+
+### Fixed
+
+- **Gen 3 re-rolls no longer make clones** (Allow Illegal off) — because a re-roll is deterministic, two Pokémon of the same species, trainer and build used to come out identical (same species, PID, IVs and trainer), e.g. an Orre-born copy and its Shadow Pokémon. A re-roll now skips any result another Pokémon in the save already has and takes the next best, and a Pokémon that is already identical to an earlier one is re-rolled to a different result (the first keeps its identity; events and trades, which can't be re-rolled, get a warning). `tools/apply-save.ps1 -Avoid` extends the check to the trainer's other saves.
+- **Gen 3 re-rolls give the same best result every time** — a wild or static Pokémon's re-roll now always lands on its best IVs instead of sometimes falling back to random rolls:
+  - One-ability species (Unown, …) no longer require a particular ability bit. For Unown this had ruled out every odd letter (B, D, F, …), whose re-rolls took minutes and came out random, sometimes below 31 in key stats.
+  - A wild Pokémon is re-rolled at its own met level, a Pokémon rebuilt as a catch for its ball at the encounter's lowest level with its ability kept, and PID searches are seeded by the Pokémon, so the same save gives the same result on every Apply.
+  - A re-roll only for better IVs is taken when it's better by the same priorities (it used to compare IV totals, so a key stat could be traded for a dump stat).
+  - When a random fallback is still needed, it keeps the build's key stats (the nature's raised stat, heavily-trained stats) at 31 first, as the search does, rather than taking the highest IV total.
+- **Matching Poké Ball no longer breaks event Pokémon** — a legal event gift moved to another ball stopped matching its Mystery Gift, which PKHeX reports as an encounter problem rather than a ball one, so it got through. A Pokémon that's legal must now stay legal in its new ball.
+- **Matching Poké Ball wins unless egg-hatching really helps** — a Pokémon now stays egg-hatched in its Poké Ball (instead of being rebuilt as a catch for its recommended ball) only when the egg route is better in a stat its build uses. The stat its nature lowers, an attacking stat its moves never use, and Shedinja's HP (always 1) no longer count; before, any point in any stat kept it egg-hatched.
+- **Shedinja can be rebuilt as a catch for its ball** — the wild Nincada it comes from is male or female, and the gender check rejected every one.
+- **Pokémon rebuilt as a catch for their ball** keep their ribbons, contest conditions, Pokérus and markings too.
+- **Re-rolled and egg-hatched Gen 3 Pokémon keep what they earned** — a Pokémon rebuilt for its nature, IVs or egg moves lost its contest conditions, ribbons, Pokérus and markings. A wild Milotic (which needs its Beauty to have evolved) couldn't be rebuilt at all, so its nature and Max IVs were skipped.
+
 ## [2.5.1]
 
 ### Added
