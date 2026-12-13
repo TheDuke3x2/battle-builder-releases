@@ -7,7 +7,7 @@ build dictionary sourced from Game8, Deltias Gaming, YouTube, Reddit, Pikalytics
 RankedBoost, and/or Auto Build.
 
 Currently supports **RBY** (Pokémon Red / Blue / Yellow), **GSC** (Gold / Silver / Crystal),
-**FRLG** (FireRed / LeafGreen), **RSE** (Ruby / Sapphire / Emerald), **BDSP** (Brilliant Diamond / Shining Pearl), **LGPE** (Let's Go
+**FRLG** (FireRed / LeafGreen), **RSE** (Ruby / Sapphire / Emerald), **DPPt** (Diamond / Pearl / Platinum), **BDSP** (Brilliant Diamond / Shining Pearl), **LGPE** (Let's Go
 Pikachu / Eevee), **PLA** (Pokémon Legends: Arceus), and **PLZA** (Pokémon Legends: Z-A). The architecture is designed to support additional games
 via per-game JSON build files.
 
@@ -130,7 +130,20 @@ left to the user). Toggles to **Uncheck All Competitive** to clear.
 **Mutual exclusions:** Enabling Hyper Train disables Max IVs (and vice versa), since
 both aim to maximise stats but via different mechanics.
 
-### Poké Ball (FRLG, RSE)
+### Gen 3 and 4: nature, ability and IVs (FRLG, RSE, DPPt)
+
+Gen 3 and Gen 4 keep a Pokémon's nature and ability in its PID, and a wild or static Pokémon's
+IVs are tied to that PID, so **Nature**, **Ability**, **Max IVs** and typed **Hidden Power** work
+by giving the Pokémon a new PID: bred Pokémon get one directly; wild and static Pokémon are
+re-rolled at their original encounter for the best IVs it allows; **Egg Conversion** rebuilds a
+breedable wild Pokémon as egg-hatched (31 IVs, egg moves). Gender, shininess and form are kept,
+and in-game trades and events keep their fixed nature and IVs.
+
+In a Diamond/Pearl/Platinum save, a Gen 3 Pokémon brought over by **Pal Park** is re-rolled or
+egg-hatched in its own Gen 3 game and moved over again, keeping its trainer and Pal Park met data
+(Colosseum/XD Shadow Pokémon are re-rolled at their Shadow encounter).
+
+### Poké Ball (FRLG, RSE, DPPt)
 
 The **Poké Ball** group sits under Box Range.
 
@@ -138,6 +151,9 @@ The **Poké Ball** group sits under Box Range.
 |---|---|
 | **Matching Poké Ball** | Shows the **Recommended Ball** column and, on Apply, puts each Pokémon in its selected ball where its encounter allows it. Off or N/A keeps the Pokémon's ball. |
 | **Origin Game Conversion** | Also offers balls only another Game Boy Advance game allows (marked ↺). On Apply, the Pokémon is moved to that game's wild or static encounter for its ball; trainer, nickname, level, EVs and item stay, while origin game, met data, PID and IVs change. Colosseum/XD are not used. |
+
+Diamond/Pearl/Platinum add the Dusk, Heal and Quick Balls. Gen 4 has no Origin Game Conversion:
+a ball is set only where the Pokémon's own encounter allows it, and Gen 4 eggs hatch in a Poké Ball.
 
 Recommended balls come from the *Legal Matching Pokéballs 2.1* sheet, limited to balls the
 species can legally be caught in on the save's game (**N/A** when none; Allow Illegal shows
@@ -255,13 +271,14 @@ Type in the **search box** above the grid to filter rows by species name in real
 When **Competitive Moves** is on, the moves sub-row follows its parent species row in
 the filter results.
 
-### Pokémon Column (RBY, GSC, FRLG, RSE)
+### Pokémon Column (RBY, GSC, FRLG, RSE, DPPt)
 
 The **Pokémon** column after Dex # shows each species' normal and shiny sprite for the
 save's own game, from a local sprite folder (`generation-N/pokemon/main-sprites/<game>/`).
 Click the column header to switch every row to the game's next view (Gen 1: grayscale
 front and back first, then color); the header names the current view. Emerald uses its own
-front sprites with Ruby/Sapphire's back sprites. Set the folder with
+front sprites with Ruby/Sapphire's back sprites. Gen 4 forms use `<dex>-<form>.png` (`479-heat.png`),
+and Diamond/Pearl use Platinum's sprites for Platinum's new forms. Set the folder with
 `"SpriteFolder"` in `plugins/builds/settings.json`; without sprites the column stays blank.
 
 ### Battle Form Toggle (BF column)
@@ -448,11 +465,12 @@ BattleBuilder/
     │   └── frlg_builds.json    ← populate via 🔄 Refresh
     ├── rse/
     │   └── rse_builds.json     ← populate via 🔄 Refresh
+    ├── dppt/
+    │   └── dppt_builds.json    ← populate via 🔄 Refresh
     ├── swsh/  ← shell
     ├── hgss/  ← shell
     ├── oras/  ← shell
     ├── usum/  ← shell
-    ├── dppt/  ← shell
     ├── xy/    ← shell
     └── sm/    ← shell
 ```
