@@ -4,6 +4,22 @@ All notable changes to Battle Builder are documented here.
 
 ---
 
+## [2.7.1]
+
+### Changed
+
+- **Better DPPt Auto Builds** (about 250 sets):
+  - **Walls heal.** A wall with no way to heal takes the best heal it can learn (Recover, Roost, Slack Off, Soft-Boiled, Moonlight, Synthesis, Wish) in place of Protect, Substitute or Thunder Wave, else Rest with Sleep Talk (Quagsire, Lapras, Hypno, Weezing).
+  - **Fewer poor attacks.** Knock Off (20 power in Gen 4), Dig, Fly, Aerial Ace (except as a Flying type's own attack) and Solar Beam without Sunny Day give way to the strongest attack of a new type the Pokémon can learn (Pikachu: Return over Knock Off and Dig; Charizard: Dragon Pulse over Solar Beam; Houndoom: Sludge Bomb).
+  - **Better stand-ins for egg moves.** A stand-in that repeats another attack's type (Clefable: Wish|*Return beside Facade) or recharges (Pidgeot: Brave Bird|*Giga Impact) becomes an attack of a new type, or a status move for a wall's status egg move (Clefable: Wish|*Moonlight).
+  - **Setup moves.** An attacker that can learn Dragon Dance, Swords Dance or Bulk Up (physical), or Nasty Plot, Calm Mind or Tail Glow (special), takes it in place of Protect/Substitute filler or its weakest non-STAB attack or the weakest of three coverage attacks (Raikou, Suicune, Kyogre and Alakazam: Calm Mind; Manaphy: Tail Glow; Machamp: Bulk Up; Gyarados and Dragonite: Dragon Dance; Groudon, Gallade and Garchomp: Swords Dance). Sets with two STAB attacks and strong coverage are left alone, as is a special set using Psycho Boost, Overheat, Draco Meteor or Leaf Storm.
+  - **Sleep moves.** An attacker still carrying Protect puts the target to sleep instead when it can (Venusaur: Sleep Powder; Shroomish: Spore).
+  - **Roles from the learnset and stats.** An attacker switches category when the attacks it can learn in the other one hit 15%+ harder, as in Gen 3; a side with no own-type attack counts for less, and with Attack and Special Attack within 10% the stronger side wins outright (Entei, Froslass, Mesprit, Azelf and Manaphy special; Lucario and Kingdra physical). Huge Power and Pure Power keep Azumarill and Medicham physical. Weak attacking stats far below the defenses make a wall however fast (Uxie, Cresselia, Deoxys-Defense).
+  - **Wall natures** lower the attacking stat the wall doesn't use (Registeel, Bronzong: Bold with Flash Cannon; Clefable: Careful with Facade), and a wall attacking from a stat under 50 uses Night Shade/Seismic Toss or its other category (Duskull: Night Shade; Blissey: Fire Blast). Pain Split counts as a heal (Weezing, Dusclops), and Rest + Sleep Talk never displace Will-O-Wisp.
+  - **Ranking.** Energy Ball over Petal Dance (lock-in and confusion), Focus Blast ranked by its 70% accuracy (Aura Sphere on Mewtwo and Lucario), and recharge moves (Rock Wrecker, Roar of Time, Frenzy Plant) ranked down: Rhyperior gets Stone Edge, Dialga Dragon Pulse. Gen 4 signature attacks (Seed Flare, Judgment, Spacial Rend, Crush Grip) count at their real power.
+  - **Fewer hand-written sets.** Only Smeargle's set and Weezing's wall role remain hand-written; Cresselia, Entei, Froslass, Uxie, Mesprit and the Dragon Dance / Swords Dance additions now come from the general rules. Heart Swap is no longer used as a signature move.
+- **Better FRLG and RSE Auto Builds** (57 sets each): the DPPt rules above that fit Gen 3 (where a move's category comes from its type) now run there too — poor attacks give way (Dig, and Aerial Ace on a non-Flying type, to Shadow Ball or Double-Edge), attackers take a setup move over their weakest coverage (Machamp and Hariyama: Bulk Up; Gardevoir, Mewtwo and Mr. Mime: Calm Mind; Heracross and Rhydon: Swords Dance), walls with a learnable heal take it (Dusclops: Pain Split), and a wall attacking from a stat under 50 uses Seismic Toss or Night Shade (Jigglypuff, Drowzee, Duskull). Gen 3 keeps its own role choice, Rest rules and wall natures.
+
 ## [2.7.0]
 
 ### Added
