@@ -4,6 +4,12 @@ All notable changes to Battle Builder are documented here.
 
 ---
 
+## [2.7.4]
+
+### Changed
+
+- **DPPt Auto Builds: Protect filler does something** (26 sets) — an attacker's leftover Protect becomes Toxic or Leech Seed beside Substitute (Charmander, Squirtle, Treecko: SubToxic; Cherrim: SubSeed), otherwise a hazard, Thunder Wave, Will-O-Wisp, Encore or Taunt it can learn (Pineco and Qwilfish: Spikes; Electrode: Thunder Wave; Magmar: Will-O-Wisp; Piplup: Stealth Rock).
+
 ## [2.7.3]
 
 ### Changed
