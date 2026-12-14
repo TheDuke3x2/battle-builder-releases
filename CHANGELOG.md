@@ -4,6 +4,12 @@ All notable changes to Battle Builder are documented here.
 
 ---
 
+## [2.7.2]
+
+### Changed
+
+- **DPPt Auto Builds: heals on attackers** (40 sets) — an attacker with three or more attacks and no heal gives up its weakest off-type attack (under 80 power after drawbacks: Signal Beam, Steel Wing, Rock Slide) for a heal it can learn without breeding: Roost on Zapdos, Moltres, Staraptor, Flygon, Crobat and the other Flying types, Recover on Starmie, Synthesis on Jumpluff, Leafeon and Tangrowth. Chansey and Happiny drop Return (Attack 5) for Heal Bell.
+
 ## [2.7.1]
 
 ### Changed
