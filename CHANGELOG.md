@@ -4,6 +4,12 @@ All notable changes to Battle Builder are documented here.
 
 ---
 
+## [2.7.5]
+
+### Fixed
+
+- **Matching Poké Ball rebuilt an egg-hatched Pokémon as a weaker catch on a re-apply (Gen 3)** — when the build stopped using a stat (Duskull trading Return for Night Shade), the catch's lower IV there no longer counted, the tie went to the ball, and an already-built Pokémon hatched with perfect IVs was rebuilt as a wild catch (Duskull: a Mt. Pyre Timer Ball catch with Attack 27). On such a tie, a Pokémon that is already egg-hatched now stays egg-hatched when its own IVs are better overall; a catch stays a catch, and a freshly hatched Pokémon still goes to its ball. On the RSE test saves this keeps Duskull, Azumarill, Shedinja and Beautifly egg-hatched; FRLG is unchanged.
+
 ## [2.7.4]
 
 ### Changed
