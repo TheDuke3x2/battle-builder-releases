@@ -4,6 +4,12 @@ All notable changes to Battle Builder are documented here.
 
 ---
 
+## [2.7.3]
+
+### Changed
+
+- **FRLG and RSE Auto Builds: heals on attackers** (13 sets each) — the 2.7.2 rule now runs in Gen 3 too: Recover on Alakazam, Kadabra, Ho-Oh, Deoxys and Medicham, Soft-Boiled on Mew, Wish on Jirachi, Synthesis on Meganium, Nuzleaf and Shiftry, Moonlight on Volbeat and Illumise.
+
 ## [2.7.2]
 
 ### Changed
