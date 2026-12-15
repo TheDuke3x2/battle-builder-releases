@@ -4,6 +4,28 @@ All notable changes to Battle Builder are documented here.
 
 ---
 
+## [2.8.0]
+
+### Added
+
+- **HGSS (HeartGold/SoulSilver) support** — HeartGold and SoulSilver saves now open in Battle Builder with everything Diamond/Pearl/Platinum has: Auto Build, Smogon's Gen 4 OU sets, Level 100, moves, EVs, nature, ability, Max IVs, typed Hidden Power and Egg Conversion (the Gen 4 PID re-roll works on HeartGold/SoulSilver wild and static encounters), and Pal Park Pokémon.
+  - **Auto Build** reads HeartGold/SoulSilver's own level-up moves, TMs/HMs and egg moves as well as Diamond/Pearl/Platinum's (Gen 4 games trade freely). 18 of 505 sets differed from DPPt's before the changes below, mostly from egg moves HeartGold/SoulSilver added (Head Smash on Nidoking, Aggron and Donphan; Nasty Plot on Mr. Mime, Misdreavus and Mismagius; Extrasensory on Typhlosion; Extreme Speed on Dratini; Brave Bird on Honchkrow), plus Ho-Oh's level-up Brave Bird. Egg moves are written with their fallback (`Head Smash|*Double-Edge`), as elsewhere.
+  - **Matching Poké Ball** adds the seven Apricorn Balls and the Sport Ball. Which balls a species can be in comes from PKHeX's own ball rules for each encounter: Apricorn Balls on HeartGold/SoulSilver catches, the Sport Ball only from the Bug-Catching Contest, a Poké Ball for Pokéwalker Pokémon.
+  - **Pokémon column**: HeartGold/SoulSilver sprites, with Spiky-eared Pichu.
+  - Tested on the HeartGold and SoulSilver bank saves: 536 Pokémon each with full options, none newly illegal.
+
+### Changed
+
+- **Gen 3 and 4 Auto Builds: abilities that matter** — Huge Power and Pure Power Pokémon are built as physical attackers with that ability (Azumarill: Adamant Aqua Tail, Ice Punch, Superpower, Double-Edge in Gen 4, no longer a Thick Fat wall; Medicham drops Psychic for Bulk Up in Gen 3; in FRLG/RSE, Marill and Azumarill drop special Surf — Water is special in Gen 3 and their doubled Attack dwarfs their Special Attack — for Brick Break, Dig, Body Slam and Belly Drum), and Rock Head is chosen beside a recoil move (Aggron, Lairon and Relicanth's Head Smash, Sudowoodo's Wood Hammer). Head Smash without Rock Head counts as a 90-power move, so Nidoking, Donphan, Cranidos and Rampardos use Stone Edge.
+- **DPPt and HGSS walls attack in their better category** (about 30 sets), by each move's own physical/special split, with their own type counting extra: Earthquake on Quagsire, Nidoqueen, Steelix and Marshtomp, Flash Cannon on Probopass, Surf on Lapras and Wailmer, Tri Attack on Porygon, Return on Lickilicky and Clefable. The nature follows the attack.
+- **Egg move stand-ins (DPPt, HGSS)** — an attacker's egg move no longer falls back to a second attack of a type it already has (Cyndaquil's Extrasensory|*Heat Wave beside Fire Blast now stands in with Substitute), and a wall's status egg move falls back to a status move.
+- **Gen 4 move ranking**: Gunk Shot (70% accurate) counts like Focus Blast, so Primeape uses Stone Edge and the evenly split Gulpin, Croagunk and Pachirisu go special; Superpower costs a wall its Defense and ranks lower on walls; Psycho Boost isn't a wall's attack (Deoxys-Defense keeps Psychic).
+
+### Fixed
+
+- **Matching Poké Ball cost a Pokémon its egg moves (Gen 3 and 4)** — with Egg Conversion on, a wild Pokémon whose own encounter allows its ball was kept as a catch even when its build needs an egg move the catch can't learn, so that slot was skipped (Tyranitar's Pursuit, Weavile's Pursuit, Donphan's Ice Shard, Crobat's Brave Bird from Smogon's sets). The egg-hatched route now wins when it teaches the build's moves; the log says which ("hatched, it learns Pursuit; a Friend Ball catch can't"). On the HeartGold/SoulSilver and Diamond/Pearl/Platinum bank saves about 50 Pokémon each now get their full sets, and the invalid-move warnings fall from 27 to 16 (HeartGold) and 41 to 23 (Platinum); what's left needs a move only another game teaches. Gen 3: Sapphire's Tropius (Leech Seed) and Emerald's Shedinja (Silver Wind) now hatch.
+- **Shedinja's Poké Ball (DPPt)** — the ball list offered every ball for Shedinja; in Gen 4 it can only be in a Poké Ball, which the ball list now shows. Gen 4 ball legality comes from PKHeX's ball rules rather than Battle Builder's own approximation; every other DPPt species is unchanged.
+
 ## [2.7.5]
 
 ### Fixed
